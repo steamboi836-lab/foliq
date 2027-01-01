@@ -1,0 +1,315 @@
+/* FOLIQ Design System — Unslop Editorial Studio Ramp */
+
+:root {
+  /* Warm Obsidian Dark Ramp */
+  --dark-deep: #12110f;
+  --dark-bg: #161513;
+  --dark-card: #1c1a18;
+  --dark-raised: #262421;
+  --dark-hairline: rgba(239, 233, 222, 0.09);
+  --dark-hairline-strong: rgba(239, 233, 222, 0.16);
+  --dark-text-1: #efe9de;
+  --dark-text-2: #aaa398;
+  --dark-text-3: #8a847a;
+
+  /* Warm Stone Light Ramp */
+  --light-bg: #f5f1e8;
+  --light-card: #fdfbf7;
+  --light-raised: #eae4d7;
+  --light-hairline: rgba(31, 27, 22, 0.09);
+  --light-hairline-strong: rgba(31, 27, 22, 0.16);
+  --light-text-1: #1f1b16;
+  --light-text-2: #5e554a;
+  --light-text-3: #72685c;
+
+  /* Brand Accent (FOLIQ Chartreuse) */
+  --accent: #c8f53b;
+  --accent-hover: #d5f960;
+  --accent-ink-light: #4d6608;
+
+  /* Semantic */
+  --positive-dark: #4cc38a;
+  --positive-light: #16a34a;
+
+  /* Single Motion Easing */
+  --ease-foliq: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--dark-bg);
+  color: var(--dark-text-1);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Instrument Sans", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  background-color: var(--dark-bg);
+  color: var(--dark-text-1);
+  overflow-x: hidden;
+}
+
+html[lang="th"] body {
+  line-height: 1.65;
+}
+
+.font-display {
+  font-family: "Newsreader", "Noto Serif Thai", Georgia, serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 2px calibration rule */
+.foliq-rule {
+  display: block;
+  width: 48px;
+  height: 2px;
+  background-color: var(--accent);
+}
+
+/* Hairlines & Surfaces */
+.surface-dark {
+  background-color: var(--dark-bg);
+  color: var(--dark-text-1);
+}
+
+.surface-light {
+  background-color: var(--light-bg);
+  color: var(--light-text-1);
+}
+
+.card-dark {
+  background-color: var(--dark-card);
+  border: 1px solid var(--dark-hairline);
+}
+
+.card-light {
+  background-color: var(--light-card);
+  border: 1px solid var(--light-hairline);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.04);
+}
+
+.hairline-dark {
+  border-color: var(--dark-hairline);
+}
+
+.hairline-light {
+  border-color: var(--light-hairline);
+}
+
+/* Controlled transitions (never transition-all) */
+.btn-foliq {
+  transition: background-color 150ms var(--ease-foliq),
+              color 150ms var(--ease-foliq),
+              border-color 150ms var(--ease-foliq),
+              transform 150ms var(--ease-foliq),
+              opacity 150ms var(--ease-foliq);
+}
+
+.btn-foliq:active {
+  transform: scale(0.98);
+}
+
+.interactive-row {
+  transition: background-color 160ms var(--ease-foliq),
+              border-color 160ms var(--ease-foliq),
+              color 160ms var(--ease-foliq);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.surface-light :focus-visible {
+  outline: 2px solid var(--light-text-1);
+  outline-offset: 2px;
+}
+
+/* Hero portrait seamless obsidian blend */
+.hero-scene-wrap {
+  position: relative;
+}
+
+.hero-vignette-desktop {
+  background:
+    linear-gradient(90deg, #161513 0%, #161513 38%, rgba(22, 21, 19, 0.72) 56%, rgba(22, 21, 19, 0.14) 76%, rgba(22, 21, 19, 0.04) 100%),
+    linear-gradient(180deg, rgba(22, 21, 19, 0.45) 0%, rgba(22, 21, 19, 0) 18%, rgba(22, 21, 19, 0) 76%, #161513 100%);
+}
+
+.hero-vignette-mobile {
+  background:
+    linear-gradient(180deg, #161513 0%, rgba(22, 21, 19, 0) 20%, rgba(22, 21, 19, 0) 72%, #161513 100%),
+    linear-gradient(90deg, rgba(22, 21, 19, 0.45) 0%, rgba(22, 21, 19, 0) 20%, rgba(22, 21, 19, 0) 85%, rgba(22, 21, 19, 0.35) 100%);
+}
+
+/* Single load entrance (respects reduced motion) */
+@keyframes heroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-1 {
+  animation: heroEnter 420ms var(--ease-foliq) both;
+}
+
+.enter-2 {
+  animation: heroEnter 420ms var(--ease-foliq) 50ms both;
+}
+
+.enter-3 {
+  animation: heroEnter 420ms var(--ease-foliq) 100ms both;
+}
+
+.enter-4 {
+  animation: heroEnter 420ms var(--ease-foliq) 150ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enter-1,
+  .enter-2,
+  .enter-3,
+  .enter-4 {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Virtual Try-On Interactive Comparison Slider */
+.tryon-stage {
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+
+.tryon-after-layer {
+  position: absolute;
+  inset: 0;
+  will-change: clip-path;
+}
+
+.tryon-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--accent);
+  pointer-events: none;
+  transform: translateX(-1px);
+  will-change: left;
+}
+
+.tryon-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  background-color: #161513;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Hide scrollbars cleanly on horizontal mobile tab rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Range Slider for accessible fallback */
+input[type="range"].foliq-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].foliq-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(239, 233, 222, 0.16);
+}
+
+input[type="range"].foliq-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid #161513;
+}
+
+input[type="range"].foliq-range::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(239, 233, 222, 0.16);
+}
+
+input[type="range"].foliq-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--accent);
+  border: 2px solid #161513;
+}
+
+/* Studio panel fade transition */
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-animate {
+  animation: panelIn 220ms var(--ease-foliq) both;
+}
+
+/* Subtle active row top highlight on dark surfaces */
+.dark-active-row {
+  background-color: var(--dark-raised);
+  border-color: var(--dark-hairline-strong);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Smooth SVG face contour path morphing */
+#scan-contour-path,
+#scan-contour-shadow {
+  transition: d 260ms var(--ease-foliq), opacity 200ms var(--ease-foliq);
+}
+
