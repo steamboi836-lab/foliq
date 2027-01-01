@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FOLIQ — Your Face. Your Hair. Your Best Look</title>
+  <meta name="description" content="FOLIQ analyzes face shape and visible hair condition, recommends tailored styles, offers virtual try-on, and tracks non-medical indicators for dryness, frizz and breakage." />
+
+  <!-- Editorial & Interface Fonts (EN + TH) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              deep: '#12110F',
+              bg: '#161513',
+              card: '#1C1A18',
+              raised: '#262421',
+            },
+            stonewarm: {
+              bg: '#F5F1E8',
+              card: '#FDFBF7',
+              raised: '#EAE4D7',
+            },
+            ink: {
+              dark1: '#EFE9DE',
+              dark2: '#AAA398',
+              dark3: '#8A847A',
+              light1: '#1F1B16',
+              light2: '#5E554A',
+              light3: '#72685C',
+            },
+            chartreuse: {
+              DEFAULT: '#C8F53B',
+              hover: '#D5F960',
+              ink: '#4D6608',
+            },
+          },
+          fontFamily: {
+            display: ['"Newsreader"', '"Noto Serif Thai"', 'Georgia', 'serif'],
+            sans: ['"Instrument Sans"', '"Noto Sans Thai"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons (16px / 18px, stroke 1.5) -->
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="surface-dark selection:bg-chartreuse selection:text-obsidian-bg">
+
+  <!-- Quiet Navigation Header -->
+  <header class="sticky top-0 z-40 h-16 bg-obsidian-bg/95 backdrop-blur-md border-b hairline-dark">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex items-center gap-3 focus-visible:outline-chartreuse">
+        <span class="w-4 h-[2px] bg-chartreuse" aria-hidden="true"></span>
+        <span class="font-display text-[20px] font-medium tracking-[-0.01em] text-ink-dark1 leading-none">FOLIQ</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-[14px] text-ink-dark2">
+        <a href="#problem" data-i18n="nav.problem" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">The gap</a>
+        <a href="#studio" data-i18n="nav.studio" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Interactive studio</a>
+        <a href="#capabilities" data-i18n="nav.capabilities" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Capabilities</a>
+        <a href="#plans" data-i18n="nav.plans" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Plans</a>
+        <a href="#roadmap" data-i18n="nav.roadmap" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Roadmap</a>
+      </nav>
+
+      <!-- Right Controls: Language Toggle + One Quiet Primary Button -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div role="group" aria-label="Language" class="inline-flex items-center rounded-lg bg-obsidian-card border hairline-dark p-1">
+          <button
+            type="button"
+            data-lang-btn="en"
+            class="lang-btn h-7 px-2.5 rounded-[5px] text-[12px] font-medium transition-colors duration-150"
+            aria-pressed="true"
+          >EN</button>
+          <button
+            type="button"
+            data-lang-btn="th"
+            class="lang-btn h-7 px-2.5 rounded-[5px] text-[12px] font-medium transition-colors duration-150"
+            aria-pressed="false"
+          >TH</button>
+        </div>
+
+        <button
+          type="button"
+          data-open-modal
+          data-i18n="nav.cta"
+          class="hidden sm:inline-flex items-center justify-center h-9 px-4 rounded-lg bg-ink-dark1 text-obsidian-bg text-[14px] font-medium hover:bg-white btn-foliq whitespace-nowrap"
+        >Request access</button>
+
+        <!-- Mobile Menu Button -->
+        <button
+          type="button"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Toggle navigation menu"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-obsidian-card border hairline-dark text-ink-dark1 hover:bg-obsidian-raised btn-foliq"
+        >
+          <i data-lucide="menu" class="w-[18px] h-[18px]" stroke-width="1.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-deep border-b hairline-dark px-4 py-4">
+      <nav aria-label="Mobile" class="flex flex-col gap-1">
+        <a href="#problem" data-mobile-link data-i18n="nav.problem" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">The gap</a>
+        <a href="#studio" data-mobile-link data-i18n="nav.studio" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Interactive studio</a>
+        <a href="#capabilities" data-mobile-link data-i18n="nav.capabilities" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Capabilities</a>
+        <a href="#plans" data-mobile-link data-i18n="nav.plans" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Plans</a>
+        <a href="#roadmap" data-mobile-link data-i18n="nav.roadmap" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Roadmap</a>
+        <div class="pt-3 mt-2 border-t hairline-dark">
+          <button
+            type="button"
+            data-open-modal
+            data-mobile-link
+            data-i18n="nav.cta"
+            class="w-full h-11 rounded-lg bg-chartreuse text-obsidian-bg text-[15px] font-medium hover:bg-chartreuse-hover btn-foliq"
+          >Request access</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO SCENE (Full-bleed Obsidian Editorial Portrait on Desktop, Stacked Cleanly on Mobile) -->
+    <section class="relative surface-dark overflow-hidden border-b hairline-dark">
+      <!-- Desktop full-bleed background scene -->
+      <div class="hidden lg:block absolute inset-0 pointer-events-none" aria-hidden="true">
+        <img
+          src="assets/foliq-hero.jpg"
+          alt="Editorial studio portrait illustrating textured dark wavy hair under warm directional studio light"
+          fetchpriority="high"
+          width="1920"
+          height="1080"
+          class="w-full h-full object-cover object-right"
+        />
+        <div class="absolute inset-0 hero-vignette-desktop"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-12 sm:pt-16 sm:pb-16 lg:min-h-[84svh] lg:py-24 flex flex-col justify-center">
+        <div class="max-w-xl lg:max-w-[560px]">
+          <span class="foliq-rule mb-8 enter-1" aria-hidden="true"></span>
+
+          <h1
+            data-i18n="hero.title"
+            class="font-display font-normal text-[40px] sm:text-[52px] lg:text-[64px] leading-[1.05] tracking-[-0.025em] text-ink-dark1 enter-2"
+          >Your face, your hair, your best look</h1>
+
+          <p
+            data-i18n="hero.subhead"
+            class="mt-6 text-[17px] sm:text-[19px] leading-[1.55] text-ink-dark2 max-w-[34rem] enter-3"
+          >FOLIQ analyzes face shape and visible hair condition, recommends tailored styles, previews cuts virtually, and tracks non-medical indicators for dryness, frizz and breakage</p>
+
+          <!-- Exactly One Primary + One Secondary Action -->
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3 enter-4">
+            <a
+              href="#studio"
+              class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-chartreuse text-obsidian-bg text-[15px] font-medium hover:bg-chartreuse-hover btn-foliq"
+            >
+              <span data-i18n="hero.primaryCta">Explore interactive studio</span>
+              <i data-lucide="arrow-down-right" class="w-4 h-4 text-obsidian-bg" stroke-width="1.5"></i>
+            </a>
+            <a
+              href="#plans"
+              data-i18n="hero.secondaryCta"
+              class="inline-flex items-center justify-center h-12 px-5 rounded-lg bg-obsidian-raised border hairline-dark text-ink-dark1 text-[15px] font-medium hover:bg-obsidian-card btn-foliq"
+            >See proposed plans</a>
+          </div>
+        </div>
+
+        <!-- Mobile & Tablet Editorial Portrait (clean reading order after actions) -->
+        <div class="lg:hidden mt-10 relative rounded-2xl overflow-hidden border hairline-dark bg-obsidian-deep aspect-[4/3] sm:aspect-[16/10]">
+          <img
+            src="assets/foliq-hero.jpg"
+            alt="Editorial studio portrait showing textured wavy hair in warm studio light"
+            fetchpriority="high"
+            class="w-full h-full object-cover object-[86%_16%] scale-[1.22] origin-right sm:scale-100 sm:object-[80%_20%]"
+          />
+          <div class="absolute inset-0 hero-vignette-mobile pointer-events-none"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE GAP (Warm Stone Band — Slide 2) -->
+    <section id="problem" class="surface-light py-16 sm:py-24 lg:py-28 border-b hairline-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <!-- Left Editorial Statement -->
+          <div class="lg:col-span-6">
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="problem.title"
+              class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-light1"
+            >Personalized hair care is still out of reach</h2>
+
+            <div class="mt-8 flex flex-col sm:flex-row sm:items-baseline gap-4 sm:gap-6 pb-8 border-b hairline-light">
+              <div class="font-display font-normal text-[56px] sm:text-[72px] leading-none text-ink-light1 tabular-nums">75%</div>
+              <p
+                data-i18n="problem.statLabel"
+                class="text-[16px] sm:text-[18px] leading-[1.45] text-ink-light2 max-w-[20rem]"
+              >struggle to find hairstyles that suit their face shape</p>
+            </div>
+
+            <p
+              data-i18n="problem.body"
+              class="mt-6 text-[15px] sm:text-[16px] leading-[1.65] text-ink-light2 max-w-[34rem]"
+            >Dryness, frizz and breakage often go unnoticed. Advice is fragmented across apps, salons and products, creating guesswork instead of confidence.</p>
+          </div>
+
+          <!-- Right Interactive Comparison Card (Fragmented Guesswork vs FOLIQ Coach) -->
+          <div class="lg:col-span-6">
+            <div class="card-light rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b hairline-light">
+                <div>
+                  <div data-i18n="problem.compareTitle" class="text-[15px] font-medium text-ink-light1">Why routine advice breaks down</div>
+                  <div data-i18n="problem.compareSub" class="text-[13px] text-ink-light3 mt-0.5">Select a common hair friction point</div>
+                </div>
+                <div role="tablist" aria-label="Friction comparison" class="inline-flex rounded-lg bg-stonewarm-raised p-1 gap-1">
+                  <button
+                    type="button"
+                    role="tab"
+                    data-gap-tab="cut"
+                    aria-selected="true"
+                    data-i18n="problem.tabCut"
+                    class="gap-tab h-8 px-3 rounded-[6px] text-[13px] font-medium transition-colors duration-150"
+                  >Cut choice</button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-gap-tab="condition"
+                    aria-selected="false"
+                    data-i18n="problem.tabCondition"
+                    class="gap-tab h-8 px-3 rounded-[6px] text-[13px] font-medium transition-colors duration-150"
+                  >Hair condition</button>
+                  <button
+                    type="button"
+                    role="tab"
+                    data-gap-tab="routine"
+                    aria-selected="false"
+                    data-i18n="problem.tabRoutine"
+                    class="gap-tab h-8 px-3 rounded-[6px] text-[13px] font-medium transition-colors duration-150"
+                  >Daily care</button>
+                </div>
+              </div>
+
+              <div id="gap-compare-body" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FOLIQ STUDIO (Dark Band — Slides 3, 4 & 5 Live Interactive Product) -->
+    <section id="studio" class="surface-dark py-16 sm:py-24 lg:py-28 border-b hairline-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="studio.title"
+              class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-dark1"
+            >One intelligent coach, one confident routine</h2>
+            <p
+              data-i18n="studio.sub"
+              class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-ink-dark2"
+            >Test the five-part FOLIQ workflow below. Switch face shapes, drag the virtual try-on slider, inspect non-medical hair indicators, and check off today's care steps.</p>
+          </div>
+          <div class="flex items-center gap-3 text-[13px] text-ink-dark3 font-mono-num">
+            <span data-i18n="studio.pillars">Personalized · Visual · Actionable</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive Studio Shell (Desktop Sidebar + Content / Mobile Horizontal Rail + Stacked Content) -->
+        <div class="rounded-[20px] bg-obsidian-deep border hairline-dark overflow-hidden">
+          <!-- Studio Top Bar -->
+          <div class="h-14 px-4 sm:px-6 border-b hairline-dark flex items-center justify-between gap-4 bg-obsidian-card/60">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-2 h-2 rounded-full bg-chartreuse shrink-0" aria-hidden="true"></span>
+              <span class="font-display text-[16px] text-ink-dark1">FOLIQ</span>
+              <span class="text-ink-dark3">/</span>
+              <span id="studio-breadcrumb" class="text-[13px] text-ink-dark2 truncate">Maya · Face mapping</span>
+            </div>
+            <div class="flex items-center gap-3 text-[12px] text-ink-dark3 font-mono-num shrink-0">
+              <span id="studio-profile-pill" class="hidden sm:inline">Oval · 2B wavy</span>
+              <span id="studio-step-counter" class="text-ink-dark2">01 / 05</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Navigation Rail (240px desktop sidebar, horizontal scroll rail on phone) -->
+            <aside class="lg:col-span-3 border-b lg:border-b-0 lg:border-r hairline-dark bg-obsidian-deep p-3 sm:p-4">
+              <div data-i18n="studio.railLabel" class="hidden lg:block px-3 pt-1 pb-2 text-[12px] text-ink-dark3">App workflow</div>
+              <div
+                role="tablist"
+                aria-label="FOLIQ studio modules"
+                class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
+              >
+                <button type="button" role="tab" data-studio-tab="scan" aria-selected="true" class="studio-tab shrink-0 lg:w-full h-11 lg:h-12 px-3 rounded-lg border border-transparent flex items-center gap-2.5 text-left interactive-row">
+                  <span class="font-mono-num text-[12px] text-ink-dark3 w-5 shrink-0">01</span>
+                  <i data-lucide="scan-face" class="w-4 h-4 text-ink-dark3 shrink-0" stroke-width="1.5"></i>
+                  <div class="min-w-0">
+                    <div data-i18n="studio.tabs.scan" class="text-[14px] font-medium text-ink-dark1 leading-tight">Scan</div>
+                    <div data-i18n="studio.tabs.scanSub" class="hidden lg:block text-[12px] text-ink-dark3 leading-tight mt-0.5 truncate">Face mapping</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" data-studio-tab="match" aria-selected="false" class="studio-tab shrink-0 lg:w-full h-11 lg:h-12 px-3 rounded-lg border border-transparent flex items-center gap-2.5 text-left interactive-row">
+                  <span class="font-mono-num text-[12px] text-ink-dark3 w-5 shrink-0">02</span>
+                  <i data-lucide="scissors" class="w-4 h-4 text-ink-dark3 shrink-0" stroke-width="1.5"></i>
+                  <div class="min-w-0">
+                    <div data-i18n="studio.tabs.match" class="text-[14px] font-medium text-ink-dark1 leading-tight">Match</div>
+                    <div data-i18n="studio.tabs.matchSub" class="hidden lg:block text-[12px] text-ink-dark3 leading-tight mt-0.5 truncate">Style feed</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" data-studio-tab="tryon" aria-selected="false" class="studio-tab shrink-0 lg:w-full h-11 lg:h-12 px-3 rounded-lg border border-transparent flex items-center gap-2.5 text-left interactive-row">
+                  <span class="font-mono-num text-[12px] text-ink-dark3 w-5 shrink-0">03</span>
+                  <i data-lucide="columns-2" class="w-4 h-4 text-ink-dark3 shrink-0" stroke-width="1.5"></i>
+                  <div class="min-w-0">
+                    <div data-i18n="studio.tabs.tryon" class="text-[14px] font-medium text-ink-dark1 leading-tight">Try-On</div>
+                    <div data-i18n="studio.tabs.tryonSub" class="hidden lg:block text-[12px] text-ink-dark3 leading-tight mt-0.5 truncate">Before and after</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" data-studio-tab="health" aria-selected="false" class="studio-tab shrink-0 lg:w-full h-11 lg:h-12 px-3 rounded-lg border border-transparent flex items-center gap-2.5 text-left interactive-row">
+                  <span class="font-mono-num text-[12px] text-ink-dark3 w-5 shrink-0">04</span>
+                  <i data-lucide="activity" class="w-4 h-4 text-ink-dark3 shrink-0" stroke-width="1.5"></i>
+                  <div class="min-w-0">
+                    <div data-i18n="studio.tabs.health" class="text-[14px] font-medium text-ink-dark1 leading-tight">Health</div>
+                    <div data-i18n="studio.tabs.healthSub" class="hidden lg:block text-[12px] text-ink-dark3 leading-tight mt-0.5 truncate">Frizz and dryness</div>
+                  </div>
+                </button>
+
+                <button type="button" role="tab" data-studio-tab="routine" aria-selected="false" class="studio-tab shrink-0 lg:w-full h-11 lg:h-12 px-3 rounded-lg border border-transparent flex items-center gap-2.5 text-left interactive-row">
+                  <span class="font-mono-num text-[12px] text-ink-dark3 w-5 shrink-0">05</span>
+                  <i data-lucide="check-square" class="w-4 h-4 text-ink-dark3 shrink-0" stroke-width="1.5"></i>
+                  <div class="min-w-0">
+                    <div data-i18n="studio.tabs.routine" class="text-[14px] font-medium text-ink-dark1 leading-tight">Routine</div>
+                    <div data-i18n="studio.tabs.routineSub" class="hidden lg:block text-[12px] text-ink-dark3 leading-tight mt-0.5 truncate">Today's plan</div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Quick Summary Card in Desktop Sidebar -->
+              <div class="hidden lg:block mt-6 pt-6 border-t hairline-dark">
+                <div data-i18n="studio.sidebarProfileTitle" class="text-[12px] text-ink-dark3 mb-3">Active sample profile</div>
+                <div class="rounded-xl bg-obsidian-card border hairline-dark p-4 space-y-3">
+                  <div class="flex items-center justify-between text-[13px]">
+                    <span data-i18n="studio.sidebarShape" class="text-ink-dark3">Face shape</span>
+                    <span id="sidebar-shape-val" class="text-ink-dark1 font-medium">Oval</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[13px]">
+                    <span data-i18n="studio.sidebarCut" class="text-ink-dark3">Preview cut</span>
+                    <span id="sidebar-cut-val" class="text-ink-dark1 font-medium">Jawline bob</span>
+                  </div>
+                  <div class="flex items-center justify-between text-[13px]">
+                    <span data-i18n="studio.sidebarRoutine" class="text-ink-dark3">Daily plan</span>
+                    <span id="sidebar-routine-val" class="font-mono-num text-chartreuse">3 / 5</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Studio Main Workspace Panel -->
+            <div class="lg:col-span-9 p-4 sm:p-6 lg:p-8 bg-obsidian-bg min-h-[540px]">
+
+              <!-- PANEL 01: SCAN -->
+              <div id="panel-scan" class="studio-panel panel-animate">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                  <!-- Portrait with Face-Shape Calibration Reticle -->
+                  <div class="md:col-span-5">
+                    <div class="relative rounded-2xl overflow-hidden border hairline-dark bg-stonewarm-bg aspect-[3/4] max-w-[340px] mx-auto">
+                      <img
+                        src="assets/foliq-tryon-before.jpg"
+                        alt="Sample selfie scan portrait for face-shape proportion mapping"
+                        class="w-full h-full object-cover"
+                      />
+                      <!-- Signature 2px Chartreuse Face-Shape Calibration Overlay -->
+                      <svg
+                        id="scan-overlay-svg"
+                        viewBox="0 0 300 400"
+                        class="absolute inset-0 w-full h-full pointer-events-none transition-opacity duration-200"
+                        aria-hidden="true"
+                      >
+                        <!-- Soft dark contrast under-stroke so dashed chartreuse reads clearly on both skin and hair -->
+                        <path
+                          id="scan-contour-shadow"
+                          d="M 151 80 C 179 80, 198 102, 201 134 C 204 162, 201 184, 191 202 C 181 219, 167 228, 151 228 C 135 228, 121 219, 111 202 C 101 184, 98 162, 101 134 C 104 102, 123 80, 151 80 Z"
+                          fill="none"
+                          stroke="#161513"
+                          stroke-opacity="0.48"
+                          stroke-width="3.5"
+                          stroke-linecap="round"
+                        />
+                        <!-- Primary Dashed Face-Shape Contour -->
+                        <path
+                          id="scan-contour-path"
+                          d="M 151 80 C 179 80, 198 102, 201 134 C 204 162, 201 184, 191 202 C 181 219, 167 228, 151 228 C 135 228, 121 219, 111 202 C 101 184, 98 162, 101 134 C 104 102, 123 80, 151 80 Z"
+                          fill="rgba(200, 245, 59, 0.05)"
+                          stroke="#C8F53B"
+                          stroke-width="1.75"
+                          stroke-dasharray="6 4"
+                          stroke-linecap="round"
+                        />
+
+                        <!-- Dynamic Proportion Lines (Forehead, Cheekbone, Jaw, Vertical Axis) -->
+                        <g id="scan-guides-group"></g>
+                      </svg>
+                      <!-- Top-left Live Shape Calibration Tag -->
+                      <div id="scan-shape-badge" class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian-bg/85 border hairline-dark font-mono-num text-[11px] text-chartreuse pointer-events-none">
+                        Oval · 1.42
+                      </div>
+                      <div class="absolute bottom-3 left-3 right-3 rounded-lg bg-obsidian-bg/90 border hairline-dark px-3 py-2 flex items-center justify-between text-[12px]">
+                        <span data-i18n="scan.overlayLabel" class="text-ink-dark2">Calibration mesh</span>
+                        <button
+                          type="button"
+                          id="toggle-scan-overlay"
+                          class="font-mono-num text-chartreuse hover:underline"
+                          data-i18n="scan.hideOverlay"
+                        >Hide</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Calibration Controls & Output -->
+                  <div class="md:col-span-7 space-y-6">
+                    <div>
+                      <div data-i18n="scan.eyebrow" class="text-[12px] text-ink-dark3">Step 01 · Selfie scan</div>
+                      <h3 data-i18n="scan.heading" class="font-display text-[26px] sm:text-[30px] leading-[1.15] text-ink-dark1 mt-1">Face-shape and visible condition profile</h3>
+                      <p data-i18n="scan.desc" class="text-[14px] leading-[1.6] text-ink-dark2 mt-2">Select a face geometry below to inspect how FOLIQ calibrates cut proportions and updates your recommended style feed.</p>
+                    </div>
+
+                    <!-- Interactive Face Shape Selector -->
+                    <div>
+                      <div data-i18n="scan.selectLabel" class="text-[13px] text-ink-dark3 mb-2">Simulate detected face shape</div>
+                      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" data-shape-btn="oval" class="shape-btn h-10 px-3 rounded-lg border text-[14px] font-medium interactive-row">Oval</button>
+                        <button type="button" data-shape-btn="heart" class="shape-btn h-10 px-3 rounded-lg border text-[14px] font-medium interactive-row">Heart</button>
+                        <button type="button" data-shape-btn="square" class="shape-btn h-10 px-3 rounded-lg border text-[14px] font-medium interactive-row">Square</button>
+                        <button type="button" data-shape-btn="round" class="shape-btn h-10 px-3 rounded-lg border text-[14px] font-medium interactive-row">Round</button>
+                      </div>
+                    </div>
+
+                    <!-- Measured Ratios -->
+                    <div class="grid grid-cols-3 gap-3">
+                      <div class="rounded-xl bg-obsidian-card border hairline-dark p-4">
+                        <div data-i18n="scan.metricRatio" class="text-[12px] text-ink-dark3">Length ratio</div>
+                        <div id="scan-ratio-val" class="font-mono-num text-[22px] sm:text-[24px] font-medium text-ink-dark1 mt-2">1.42</div>
+                      </div>
+                      <div class="rounded-xl bg-obsidian-card border hairline-dark p-4">
+                        <div data-i18n="scan.metricJaw" class="text-[12px] text-ink-dark3">Jawline angle</div>
+                        <div id="scan-jaw-val" class="font-mono-num text-[22px] sm:text-[24px] font-medium text-ink-dark1 mt-2">124°</div>
+                      </div>
+                      <div class="rounded-xl bg-obsidian-card border hairline-dark p-4">
+                        <div data-i18n="scan.metricCue" class="text-[12px] text-ink-dark3">Primary cue</div>
+                        <div id="scan-cue-val" class="text-[15px] sm:text-[16px] font-medium text-chartreuse mt-2.5">Mild frizz</div>
+                      </div>
+                    </div>
+
+                    <!-- Dynamic Recommendation Note -->
+                    <div class="rounded-xl bg-obsidian-card border hairline-dark p-4 sm:p-5">
+                      <div class="flex items-start justify-between gap-4">
+                        <div>
+                          <div data-i18n="scan.guidanceTitle" class="text-[13px] font-medium text-ink-dark1">Proportion guidance</div>
+                          <p id="scan-guidance-text" class="text-[14px] leading-[1.6] text-ink-dark2 mt-1.5"></p>
+                        </div>
+                      </div>
+                      <div class="mt-4 pt-4 border-t hairline-dark flex flex-wrap items-center justify-between gap-3">
+                        <span data-i18n="scan.nextHint" class="text-[12px] text-ink-dark3">Profile synced with Style Match</span>
+                        <button
+                          type="button"
+                          data-jump-tab="match"
+                          class="inline-flex items-center gap-2 h-9 px-4 rounded-lg bg-chartreuse text-obsidian-bg text-[13px] font-medium hover:bg-chartreuse-hover btn-foliq"
+                        >
+                          <span data-i18n="scan.nextBtn">View matched styles</span>
+                          <i data-lucide="arrow-right" class="w-4 h-4 text-obsidian-bg" stroke-width="1.5"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 02: STYLE MATCH -->
+              <div id="panel-match" class="studio-panel hidden panel-animate">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div data-i18n="match.eyebrow" class="text-[12px] text-ink-dark3">Step 02 · Style match</div>
+                    <h3 id="match-heading" class="font-display text-[26px] sm:text-[30px] leading-[1.15] text-ink-dark1 mt-1">Curated styles for an oval face</h3>
+                  </div>
+                  <div class="inline-flex items-center gap-2 text-[13px] text-ink-dark2">
+                    <span data-i18n="match.changeShapeLabel" class="text-ink-dark3">Shape:</span>
+                    <button type="button" data-jump-tab="scan" id="match-shape-link" class="text-chartreuse hover:underline font-medium">Oval</button>
+                  </div>
+                </div>
+
+                <!-- Dynamic Style Match Cards -->
+                <div id="match-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <!-- Rendered by app.js -->
+                </div>
+              </div>
+
+              <!-- PANEL 03: VIRTUAL TRY-ON -->
+              <div id="panel-tryon" class="studio-panel hidden panel-animate">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                  <!-- Interactive Before/After Image Compare Stage -->
+                  <div class="md:col-span-6">
+                    <div
+                      id="tryon-stage"
+                      class="tryon-stage rounded-2xl overflow-hidden border hairline-dark bg-stonewarm-bg aspect-[3/4] max-w-[380px] mx-auto"
+                      aria-label="Before and after virtual try-on comparison"
+                    >
+                      <!-- Before layer (bottom) -->
+                      <img
+                        src="assets/foliq-tryon-before.jpg"
+                        alt="Before haircut: natural shoulder-length waves with light surface frizz"
+                        draggable="false"
+                        class="w-full h-full object-cover block"
+                      />
+
+                      <!-- After layer (clipped dynamically) -->
+                      <div id="tryon-after-layer" class="tryon-after-layer" style="clip-path: inset(0 0 0 50%);">
+                        <img
+                          id="tryon-after-img"
+                          src="assets/foliq-tryon-bob.jpg"
+                          alt="After virtual try-on haircut preview"
+                          draggable="false"
+                          class="w-full h-full object-cover block"
+                        />
+                      </div>
+
+                      <!-- Labels -->
+                      <div class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-obsidian-bg/85 border hairline-dark text-[12px] text-ink-dark1 pointer-events-none" data-i18n="tryon.beforeLabel">Before</div>
+                      <div class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-obsidian-bg/85 border hairline-dark text-[12px] text-chartreuse pointer-events-none" data-i18n="tryon.afterLabel">After</div>
+
+                      <!-- Signature 2px Divider & Handle -->
+                      <div id="tryon-divider" class="tryon-divider" style="left: 50%;">
+                        <div class="tryon-handle" aria-hidden="true">
+                          <i data-lucide="move-horizontal" class="w-4 h-4" stroke-width="1.5"></i>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Accessible Slider Control & Presets -->
+                    <div class="max-w-[380px] mx-auto mt-4 space-y-3">
+                      <label for="tryon-range" class="sr-only">Comparison split percentage</label>
+                      <input
+                        id="tryon-range"
+                        type="range"
+                        min="0"
+                        max="100"
+                        value="50"
+                        class="foliq-range w-full"
+                      />
+                      <div class="flex items-center justify-between gap-2 text-[12px] font-mono-num">
+                        <button type="button" data-split-preset="100" class="px-2.5 py-1 rounded-md bg-obsidian-card border hairline-dark text-ink-dark2 hover:text-ink-dark1 btn-foliq" data-i18n="tryon.presetBefore">Full before</button>
+                        <button type="button" data-split-preset="50" class="px-2.5 py-1 rounded-md bg-obsidian-card border hairline-dark text-ink-dark2 hover:text-ink-dark1 btn-foliq">50 / 50</button>
+                        <button type="button" data-split-preset="0" class="px-2.5 py-1 rounded-md bg-obsidian-card border hairline-dark text-ink-dark2 hover:text-ink-dark1 btn-foliq" data-i18n="tryon.presetAfter">Full after</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Cut Switcher & Cut Geometry Notes -->
+                  <div class="md:col-span-6 space-y-6">
+                    <div>
+                      <div data-i18n="tryon.eyebrow" class="text-[12px] text-ink-dark3">Step 03 · Virtual try-on</div>
+                      <h3 data-i18n="tryon.heading" class="font-display text-[26px] sm:text-[30px] leading-[1.15] text-ink-dark1 mt-1">Compare before committing to the cut</h3>
+                      <p data-i18n="tryon.desc" class="text-[14px] leading-[1.6] text-ink-dark2 mt-2">Drag across the portrait or move the slider to compare length, volume balance, and frizz smoothing on the exact same face.</p>
+                    </div>
+
+                    <div class="space-y-2.5">
+                      <div data-i18n="tryon.chooseLabel" class="text-[13px] text-ink-dark3">Select look to preview</div>
+
+                      <button type="button" data-cut-btn="bob" class="cut-btn w-full rounded-xl border p-4 text-left interactive-row">
+                        <div class="flex items-center justify-between gap-3">
+                          <span data-i18n="tryon.cutBobTitle" class="text-[15px] font-medium text-ink-dark1">Sculpted jawline bob</span>
+                          <span class="font-mono-num text-[12px] text-chartreuse">96% match</span>
+                        </div>
+                        <p data-i18n="tryon.cutBobDesc" class="text-[13px] text-ink-dark2 mt-1">Removes bulky split ends, defines the jawline, and lowers daily heat styling time.</p>
+                      </button>
+
+                      <button type="button" data-cut-btn="layers" class="cut-btn w-full rounded-xl border p-4 text-left interactive-row">
+                        <div class="flex items-center justify-between gap-3">
+                          <span data-i18n="tryon.cutLayersTitle" class="text-[15px] font-medium text-ink-dark1">Soft curtain layers</span>
+                          <span class="font-mono-num text-[12px] text-ink-dark2">93% match</span>
+                        </div>
+                        <p data-i18n="tryon.cutLayersDesc" class="text-[13px] text-ink-dark2 mt-1">Keeps collarbone length while framing cheekbones with airy, frizz-controlled movement.</p>
+                      </button>
+                    </div>
+
+                    <div class="rounded-xl bg-obsidian-card border hairline-dark p-4 flex items-center justify-between gap-4">
+                      <div>
+                        <div data-i18n="tryon.salonCardTitle" class="text-[13px] font-medium text-ink-dark1">Salon cut notes ready</div>
+                        <div id="tryon-salon-note" class="text-[13px] text-ink-dark3 mt-0.5">Chin-length blunt perimeter, dry-cut internal weight removal</div>
+                      </div>
+                      <button
+                        type="button"
+                        data-jump-tab="health"
+                        class="shrink-0 inline-flex items-center gap-1.5 h-9 px-3.5 rounded-lg bg-obsidian-raised border hairline-dark text-[13px] font-medium text-ink-dark1 hover:bg-obsidian-bg btn-foliq"
+                      >
+                        <span data-i18n="tryon.nextBtn">Health</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-ink-dark2" stroke-width="1.5"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 04: HEALTH INDICATORS -->
+              <div id="panel-health" class="studio-panel hidden panel-animate">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div data-i18n="health.eyebrow" class="text-[12px] text-ink-dark3">Step 04 · Non-medical health indicators</div>
+                    <h3 data-i18n="health.heading" class="font-display text-[26px] sm:text-[30px] leading-[1.15] text-ink-dark1 mt-1">Visible dryness, frizz and breakage trends</h3>
+                  </div>
+                  <div class="text-[12px] text-ink-dark3 font-mono-num" data-i18n="health.period">Weeks 1–8 · Visual tracking</div>
+                </div>
+
+                <!-- Metric Selector Row (Compact, Numbers Only + Baseline Comparison) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+                  <button type="button" data-metric-btn="dryness" class="metric-btn rounded-xl border p-4 text-left interactive-row">
+                    <div data-i18n="health.mDryness" class="text-[13px] text-ink-dark2">Dryness index</div>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                      <span class="font-mono-num text-[28px] font-medium text-ink-dark1 leading-none">28</span>
+                      <span data-i18n="health.mDrynessDelta" class="font-mono-num text-[12px] text-[#4CC38A]">-18 vs week 1</span>
+                    </div>
+                  </button>
+
+                  <button type="button" data-metric-btn="frizz" class="metric-btn rounded-xl border p-4 text-left interactive-row">
+                    <div data-i18n="health.mFrizz" class="text-[13px] text-ink-dark2">Surface frizz</div>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                      <span class="font-mono-num text-[28px] font-medium text-ink-dark1 leading-none">22</span>
+                      <span data-i18n="health.mFrizzDelta" class="font-mono-num text-[12px] text-[#4CC38A]">-24 vs week 1</span>
+                    </div>
+                  </button>
+
+                  <button type="button" data-metric-btn="breakage" class="metric-btn rounded-xl border p-4 text-left interactive-row">
+                    <div data-i18n="health.mBreakage" class="text-[13px] text-ink-dark2">End breakage</div>
+                    <div class="mt-2 flex items-baseline justify-between gap-2">
+                      <span class="font-mono-num text-[28px] font-medium text-ink-dark1 leading-none">14</span>
+                      <span data-i18n="health.mBreakageDelta" class="font-mono-num text-[12px] text-[#4CC38A]">-11 vs week 1</span>
+                    </div>
+                  </button>
+                </div>
+
+                <!-- Main Trend Chart + Actionable Note (Asymmetric 8 / 4) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+                  <div class="lg:col-span-8 rounded-xl bg-obsidian-card border hairline-dark p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                      <div id="chart-title" class="text-[14px] font-medium text-ink-dark1">Dryness index (lower is healthier)</div>
+                      <div class="flex items-center gap-4 text-[12px] text-ink-dark3">
+                        <span class="inline-flex items-center gap-1.5">
+                          <span class="w-3 h-[2px] bg-chartreuse"></span>
+                          <span id="chart-legend-active">Selected</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5">
+                          <span class="w-3 h-[2px] bg-ink-dark3/60"></span>
+                          <span data-i18n="health.legendOther">Other indicators</span>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="w-full overflow-x-auto">
+                      <svg id="health-chart-svg" viewBox="0 0 560 220" class="w-full h-auto min-w-[320px]" role="img" aria-label="8-week hair condition indicator trend chart"></svg>
+                    </div>
+                  </div>
+
+                  <div class="lg:col-span-4 rounded-xl bg-obsidian-card border hairline-dark p-4 sm:p-5 flex flex-col justify-between gap-4">
+                    <div>
+                      <div data-i18n="health.obsLabel" class="text-[12px] text-ink-dark3">Current indicator note</div>
+                      <div id="health-note-title" class="text-[15px] font-medium text-ink-dark1 mt-2">Moisture retention improving</div>
+                      <p id="health-note-body" class="text-[13px] leading-[1.6] text-ink-dark2 mt-2"></p>
+                    </div>
+                    <div class="pt-4 border-t hairline-dark space-y-3">
+                      <p data-i18n="health.disclaimer" class="text-[12px] leading-[1.5] text-ink-dark3">Non-medical visual indicators only. Not intended for clinical diagnosis.</p>
+                      <button
+                        type="button"
+                        data-jump-tab="routine"
+                        class="w-full h-9 rounded-lg bg-chartreuse text-obsidian-bg text-[13px] font-medium hover:bg-chartreuse-hover btn-foliq"
+                        data-i18n="health.nextBtn"
+                      >Open today's routine</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- PANEL 05: ROUTINE -->
+              <div id="panel-routine" class="studio-panel hidden panel-animate">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+                  <div>
+                    <div data-i18n="routine.eyebrow" class="text-[12px] text-ink-dark3">Step 05 · Routine and progress tracking</div>
+                    <h3 data-i18n="routine.heading" class="font-display text-[26px] sm:text-[30px] leading-[1.15] text-ink-dark1 mt-1">Today's personal hair plan</h3>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <span data-i18n="routine.completionLabel" class="text-[13px] text-ink-dark3">Completed</span>
+                    <span id="routine-progress-text" class="font-mono-num text-[15px] font-medium text-chartreuse">3 / 5</span>
+                  </div>
+                </div>
+
+                <!-- Clean Single Progress Bar -->
+                <div class="h-1.5 w-full rounded-full bg-obsidian-raised overflow-hidden mb-6">
+                  <div id="routine-progress-bar" class="h-full bg-chartreuse transition-[width] duration-200" style="width: 60%;"></div>
+                </div>
+
+                <!-- Routine Filter -->
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                  <button type="button" data-routine-filter="all" class="routine-filter-btn h-8 px-3 rounded-lg text-[13px] font-medium border interactive-row" data-i18n="routine.filterAll">All steps</button>
+                  <button type="button" data-routine-filter="morning" class="routine-filter-btn h-8 px-3 rounded-lg text-[13px] font-medium border interactive-row" data-i18n="routine.filterMorning">Morning</button>
+                  <button type="button" data-routine-filter="wash" class="routine-filter-btn h-8 px-3 rounded-lg text-[13px] font-medium border interactive-row" data-i18n="routine.filterWash">Wash day</button>
+                  <button type="button" data-routine-filter="night" class="routine-filter-btn h-8 px-3 rounded-lg text-[13px] font-medium border interactive-row" data-i18n="routine.filterNight">Night</button>
+                </div>
+
+                <!-- Interactive Checklist -->
+                <div id="routine-list" class="space-y-2">
+                  <!-- Rendered by app.js -->
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CAPABILITIES (Warm Stone Band — Slide 6) -->
+    <section id="capabilities" class="surface-light py-16 sm:py-24 lg:py-28 border-b hairline-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <span class="foliq-rule mb-6" aria-hidden="true"></span>
+          <h2
+            data-i18n="cap.title"
+            class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-light1"
+          >Designed around what actually changes outcomes</h2>
+        </div>
+
+        <!-- Varied asymmetric rhythm (7/5 then 5/7 on desktop) so cards do not read as a flat template -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6">
+          <article class="md:col-span-7 card-light rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-mono-num text-[14px] font-medium text-chartreuse-ink">01</span>
+              <i data-lucide="scan-face" class="w-[18px] h-[18px] text-ink-light3" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 data-i18n="cap.c1Title" class="text-[20px] font-medium text-ink-light1 leading-snug">Face-shape and condition analysis</h3>
+              <p data-i18n="cap.c1Body" class="mt-2 text-[15px] leading-[1.6] text-ink-light2">A unified profile built from visual cues and user goals, removing the guesswork between salons and home care.</p>
+            </div>
+          </article>
+
+          <article class="md:col-span-5 card-light rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-mono-num text-[14px] font-medium text-chartreuse-ink">02</span>
+              <i data-lucide="columns-2" class="w-[18px] h-[18px] text-ink-light3" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 data-i18n="cap.c2Title" class="text-[20px] font-medium text-ink-light1 leading-snug">Realistic virtual try-on</h3>
+              <p data-i18n="cap.c2Body" class="mt-2 text-[15px] leading-[1.6] text-ink-light2">Explore a look before committing to the cut, comparing proportions directly against your own face.</p>
+            </div>
+          </article>
+
+          <article class="md:col-span-5 card-light rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-mono-num text-[14px] font-medium text-chartreuse-ink">03</span>
+              <i data-lucide="activity" class="w-[18px] h-[18px] text-ink-light3" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 data-i18n="cap.c3Title" class="text-[20px] font-medium text-ink-light1 leading-snug">Non-medical health indicators</h3>
+              <p data-i18n="cap.c3Body" class="mt-2 text-[15px] leading-[1.6] text-ink-light2">Understand visible dryness, frizz and breakage trends over time instead of reacting after damage builds up.</p>
+            </div>
+          </article>
+
+          <article class="md:col-span-7 card-light rounded-2xl p-6 flex flex-col justify-between gap-6">
+            <div class="flex items-start justify-between gap-4">
+              <span class="font-mono-num text-[14px] font-medium text-chartreuse-ink">04</span>
+              <i data-lucide="calendar-check" class="w-[18px] h-[18px] text-ink-light3" stroke-width="1.5"></i>
+            </div>
+            <div>
+              <h3 data-i18n="cap.c4Title" class="text-[20px] font-medium text-ink-light1 leading-snug">Routines and progress tracking</h3>
+              <p data-i18n="cap.c4Body" class="mt-2 text-[15px] leading-[1.6] text-ink-light2">Turn recommendations into repeatable daily actions with check-ins that adapt as your hair condition responds.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHO WE SERVE (Dark Band — Slide 7 with Bespoke Editorial Group Portrait) -->
+    <section id="audience" class="surface-dark py-16 sm:py-24 lg:py-28 border-b hairline-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Editorial Portrait -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border hairline-dark bg-stonewarm-raised aspect-[4/5]">
+              <img
+                src="assets/foliq-community.jpg"
+                alt="Four diverse young adults with distinct natural hair textures in a warm stone studio"
+                loading="lazy"
+                class="w-full h-full object-cover object-top"
+              />
+            </div>
+          </div>
+
+          <!-- Interactive Audience List -->
+          <div class="lg:col-span-7">
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="audience.title"
+              class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-dark1"
+            >Who we serve</h2>
+            <p
+              data-i18n="audience.sub"
+              class="mt-3 text-[15px] text-ink-dark2"
+            >Select an audience segment to see how FOLIQ fits their routine.</p>
+
+            <div id="audience-list" class="mt-8 divide-y hairline-dark border-t border-b hairline-dark">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PLANS & PRICING (Warm Stone Band — Slide 8) -->
+    <section id="plans" class="surface-light py-16 sm:py-24 lg:py-28 border-b hairline-light">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="plans.title"
+              class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-light1"
+            >Simple plans, clear value</h2>
+            <p
+              data-i18n="plans.note"
+              class="mt-3 text-[14px] text-ink-light3"
+            >Proposed pricing — assumption for discussion</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-stretch">
+          <!-- Free Plan -->
+          <div class="card-light rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 data-i18n="plans.freeName" class="font-display text-[26px] font-normal text-ink-light1">Free</h3>
+                <span class="font-mono-num text-[24px] font-medium text-chartreuse-ink">$0</span>
+              </div>
+              <p data-i18n="plans.freeDesc" class="mt-3 text-[14px] text-ink-light2">Essential guidance to understand your face shape and hair baseline</p>
+              <ul class="mt-6 pt-6 border-t hairline-light space-y-3 text-[14px] text-ink-light1">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse-ink mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.freeF1">Basic style recommendations</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse-ink mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.freeF2">Hair health overview</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-open-modal
+              data-plan-choice="Free"
+              data-i18n="plans.freeCta"
+              class="mt-8 w-full h-11 rounded-lg bg-stonewarm-raised border hairline-light text-ink-light1 text-[14px] font-medium hover:bg-[#E1DACB] btn-foliq"
+            >Start with Free</button>
+          </div>
+
+          <!-- Plus Plan -->
+          <div class="card-light rounded-2xl p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 data-i18n="plans.plusName" class="font-display text-[26px] font-normal text-ink-light1">Plus</h3>
+                <div class="font-mono-num text-[24px] font-medium text-chartreuse-ink">
+                  $4.99<span data-i18n="plans.perMo" class="text-[13px] font-normal text-ink-light3"> / mo</span>
+                </div>
+              </div>
+              <p data-i18n="plans.plusDesc" class="mt-3 text-[14px] text-ink-light2">Deeper personalization and daily tracking for visible hair improvement</p>
+              <ul class="mt-6 pt-6 border-t hairline-light space-y-3 text-[14px] text-ink-light1">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse-ink mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.plusF1">Enhanced matches</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse-ink mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.plusF2">Personal routines</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse-ink mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.plusF3">Progress tracker</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-open-modal
+              data-plan-choice="Plus ($4.99 / mo)"
+              data-i18n="plans.plusCta"
+              class="mt-8 w-full h-11 rounded-lg bg-ink-light1 text-stonewarm-card text-[14px] font-medium hover:bg-[#322C25] btn-foliq"
+            >Choose Plus</button>
+          </div>
+
+          <!-- Pro Plan (Inverted Obsidian Card matching Slide 8) -->
+          <div class="rounded-2xl p-6 bg-obsidian-bg border border-obsidian-bg text-ink-dark1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-baseline justify-between gap-4">
+                <h3 data-i18n="plans.proName" class="font-display text-[26px] font-normal text-ink-dark1">Pro</h3>
+                <div class="font-mono-num text-[24px] font-medium text-chartreuse">
+                  $9.99<span data-i18n="plans.perMo" class="text-[13px] font-normal text-ink-dark3"> / mo</span>
+                </div>
+              </div>
+              <p data-i18n="plans.proDesc" class="mt-3 text-[14px] text-ink-dark2">Complete studio tools connecting virtual styling directly to your barber or salon</p>
+              <ul class="mt-6 pt-6 border-t hairline-dark space-y-3 text-[14px] text-ink-dark1">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.proF1">AI Barber Mode</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.proF2">Salon booking</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check" class="w-4 h-4 text-chartreuse mt-0.5 shrink-0" stroke-width="1.5"></i>
+                  <span data-i18n="plans.proF3">Hair color simulator</span>
+                </li>
+              </ul>
+            </div>
+            <button
+              type="button"
+              data-open-modal
+              data-plan-choice="Pro ($9.99 / mo)"
+              data-i18n="plans.proCta"
+              class="mt-8 w-full h-11 rounded-lg bg-chartreuse text-obsidian-bg text-[14px] font-medium hover:bg-chartreuse-hover btn-foliq"
+            >Choose Pro</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. GROWTH ENGINES & ROADMAP (Dark Band — Slides 9 & 10) -->
+    <section id="roadmap" class="surface-dark py-16 sm:py-24 lg:py-28 border-b hairline-dark">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-20">
+        <!-- Three Growth Engines -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-5">
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="growth.title"
+              class="font-display font-normal text-[32px] sm:text-[40px] leading-[1.12] tracking-[-0.02em] text-ink-dark1"
+            >Three engines for durable growth</h2>
+            <p
+              data-i18n="growth.sub"
+              class="mt-4 text-[15px] leading-[1.6] text-ink-dark2"
+            >A balanced revenue model anchored in recurring user value, curated commerce, and local salon partnerships.</p>
+          </div>
+
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4 items-stretch">
+            <div class="card-dark rounded-2xl p-5 flex flex-col justify-start h-full">
+              <span class="font-mono-num text-[13px] text-chartreuse leading-none">01</span>
+              <h3 data-i18n="growth.g1Title" class="font-display text-[20px] leading-[1.25] text-ink-dark1 mt-5 sm:min-h-[50px]">Subscriptions</h3>
+              <p data-i18n="growth.g1Desc" class="mt-2 text-[14px] leading-[1.55] text-ink-dark2">Recurring Plus and Pro revenue</p>
+            </div>
+            <div class="card-dark rounded-2xl p-5 flex flex-col justify-start h-full">
+              <span class="font-mono-num text-[13px] text-chartreuse leading-none">02</span>
+              <h3 data-i18n="growth.g2Title" class="font-display text-[20px] leading-[1.25] text-ink-dark1 mt-5 sm:min-h-[50px]">Affiliate commerce</h3>
+              <p data-i18n="growth.g2Desc" class="mt-2 text-[14px] leading-[1.55] text-ink-dark2">Curated in-app product recommendations</p>
+            </div>
+            <div class="card-dark rounded-2xl p-5 flex flex-col justify-start h-full">
+              <span class="font-mono-num text-[13px] text-chartreuse leading-none">03</span>
+              <h3 data-i18n="growth.g3Title" class="font-display text-[20px] leading-[1.25] text-ink-dark1 mt-5 sm:min-h-[50px]">Salon partnerships</h3>
+              <p data-i18n="growth.g3Desc" class="mt-2 text-[14px] leading-[1.55] text-ink-dark2">Referral and booking fees</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 18-Month Roadmap -->
+        <div class="pt-16 border-t hairline-dark">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <h2
+                data-i18n="roadmap.title"
+                class="font-display font-normal text-[30px] sm:text-[38px] leading-[1.14] tracking-[-0.02em] text-ink-dark1"
+              >Launch deliberately, expand intelligently</h2>
+            </div>
+            <span data-i18n="roadmap.hint" class="text-[13px] text-ink-dark3">Select a phase to inspect focus</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <button type="button" data-phase-btn="0" class="phase-card text-left group pt-5 border-t-2 transition-colors duration-150">
+              <div class="font-mono-num text-[12px] text-ink-dark3" data-i18n="roadmap.p1Time">0–6 months</div>
+              <h3 data-i18n="roadmap.p1Title" class="font-display text-[26px] text-ink-dark1 mt-2">Launch</h3>
+              <ul class="mt-4 space-y-2 text-[14px] text-ink-dark2">
+                <li data-i18n="roadmap.p1i1">Targeted digital marketing</li>
+                <li data-i18n="roadmap.p1i2">Creator partnerships</li>
+                <li data-i18n="roadmap.p1i3">Early salon collaborators</li>
+              </ul>
+            </button>
+
+            <button type="button" data-phase-btn="1" class="phase-card text-left group pt-5 border-t-2 transition-colors duration-150">
+              <div class="font-mono-num text-[12px] text-ink-dark3" data-i18n="roadmap.p2Time">6–12 months</div>
+              <h3 data-i18n="roadmap.p2Title" class="font-display text-[26px] text-ink-dark1 mt-2">Scale</h3>
+              <ul class="mt-4 space-y-2 text-[14px] text-ink-dark2">
+                <li data-i18n="roadmap.p2i1">Retention-led acquisition</li>
+                <li data-i18n="roadmap.p2i2">Salon referral network</li>
+                <li data-i18n="roadmap.p2i3">Premium content engine</li>
+              </ul>
+            </button>
+
+            <button type="button" data-phase-btn="2" class="phase-card text-left group pt-5 border-t-2 transition-colors duration-150">
+              <div class="font-mono-num text-[12px] text-ink-dark3" data-i18n="roadmap.p3Time">12–18 months</div>
+              <h3 data-i18n="roadmap.p3Title" class="font-display text-[26px] text-ink-dark1 mt-2">Expand</h3>
+              <ul class="mt-4 space-y-2 text-[14px] text-ink-dark2">
+                <li data-i18n="roadmap.p3i1">AI Barber Mode</li>
+                <li data-i18n="roadmap.p3i2">Hair Color Simulator</li>
+                <li data-i18n="roadmap.p3i3">Salon Booking Integration</li>
+              </ul>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING CTA (Warm Stone Band — Slide 11) -->
+    <section class="surface-light py-16 sm:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="rounded-2xl bg-obsidian-bg text-ink-dark1 p-6 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-xl">
+            <span class="foliq-rule mb-6" aria-hidden="true"></span>
+            <h2
+              data-i18n="cta.title"
+              class="font-display font-normal text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.02em] text-ink-dark1"
+            >Join us in transforming hair care</h2>
+            <p
+              data-i18n="cta.body"
+              class="mt-4 text-[16px] leading-[1.6] text-ink-dark2"
+            >Invest in FOLIQ, collaborate as an early salon partner, or request early access to the personal styling and hair-health studio.</p>
+          </div>
+          <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
+            <button
+              type="button"
+              data-open-modal
+              data-plan-choice="Investor / Partner Inquiry"
+              data-i18n="cta.primary"
+              class="inline-flex items-center justify-center h-12 px-6 rounded-lg bg-chartreuse text-obsidian-bg text-[15px] font-medium hover:bg-chartreuse-hover btn-foliq"
+            >Request contact details</button>
+            <a
+              href="#studio"
+              data-i18n="cta.secondary"
+              class="inline-flex items-center justify-center h-12 px-6 rounded-lg bg-obsidian-raised border hairline-dark text-ink-dark1 text-[15px] font-medium hover:bg-obsidian-card btn-foliq"
+            >Try the studio again</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Quiet Editorial Footer -->
+  <footer class="surface-dark border-t hairline-dark py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-ink-dark3">
+      <div class="flex items-center gap-3">
+        <span class="w-4 h-[2px] bg-chartreuse" aria-hidden="true"></span>
+        <span class="font-display text-[16px] text-ink-dark1">FOLIQ</span>
+        <span data-i18n="footer.tagline">Let's create the best look, together</span>
+      </div>
+      <div data-i18n="footer.next" class="text-[12px] text-ink-dark3">Next steps · Contact details available on request</div>
+    </div>
+  </footer>
+
+  <!-- Interactive Early Access & Partner Modal -->
+  <div
+    id="access-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-obsidian-deep/80 backdrop-blur-sm"
+  >
+    <div class="w-full max-w-md rounded-2xl bg-obsidian-card border hairline-dark p-6 text-ink-dark1">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="foliq-rule mb-4" aria-hidden="true"></span>
+          <h3 id="modal-title" data-i18n="modal.title" class="font-display text-[26px] leading-tight text-ink-dark1">Connect with FOLIQ</h3>
+          <p data-i18n="modal.sub" class="text-[14px] text-ink-dark2 mt-1">Leave your details for early access, salon partnership, or investor deck follow-up.</p>
+        </div>
+        <button
+          type="button"
+          id="close-modal"
+          aria-label="Close dialog"
+          class="w-9 h-9 rounded-lg bg-obsidian-raised border hairline-dark inline-flex items-center justify-center text-ink-dark2 hover:text-ink-dark1 btn-foliq"
+        >
+          <i data-lucide="x" class="w-4 h-4" stroke-width="1.5"></i>
+        </button>
+      </div>
+
+      <form id="access-form" class="mt-6 space-y-4">
+        <div>
+          <label for="input-name" data-i18n="modal.nameLabel" class="block text-[13px] text-ink-dark2 mb-1.5">Full name</label>
+          <input
+            id="input-name"
+            type="text"
+            required
+            placeholder="Maya Lin"
+            class="w-full h-11 px-3.5 rounded-lg bg-obsidian-bg border hairline-dark text-[14px] text-ink-dark1 placeholder:text-ink-dark3"
+          />
+        </div>
+        <div>
+          <label for="input-email" data-i18n="modal.emailLabel" class="block text-[13px] text-ink-dark2 mb-1.5">Email</label>
+          <input
+            id="input-email"
+            type="email"
+            required
+            placeholder="name@studio.com"
+            class="w-full h-11 px-3.5 rounded-lg bg-obsidian-bg border hairline-dark text-[14px] text-ink-dark1 placeholder:text-ink-dark3"
+          />
+        </div>
+        <div>
+          <label for="input-interest" data-i18n="modal.interestLabel" class="block text-[13px] text-ink-dark2 mb-1.5">Interest</label>
+          <select
+            id="input-interest"
+            class="w-full h-11 px-3.5 rounded-lg bg-obsidian-bg border hairline-dark text-[14px] text-ink-dark1"
+          >
+            <option value="Early access (Free / Plus / Pro)">Early access (Free / Plus / Pro)</option>
+            <option value="Salon or barber partnership">Salon or barber partnership</option>
+            <option value="Investor / Partner Inquiry">Investor / Partner inquiry</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          data-i18n="modal.submit"
+          class="w-full h-11 rounded-lg bg-chartreuse text-obsidian-bg text-[14px] font-medium hover:bg-chartreuse-hover btn-foliq"
+        >Send request</button>
+      </form>
+
+      <div id="modal-success" class="hidden mt-6 rounded-xl bg-obsidian-bg border hairline-dark p-4 space-y-2">
+        <div class="flex items-center gap-2 text-[#4CC38A] text-[14px] font-medium">
+          <i data-lucide="check-circle-2" class="w-4 h-4" stroke-width="1.5"></i>
+          <span data-i18n="modal.successTitle">Request recorded for this session</span>
+        </div>
+        <p id="modal-success-detail" class="text-[13px] text-ink-dark2 leading-[1.55]"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
