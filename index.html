@@ -72,7 +72,7 @@
       <!-- Desktop Navigation Links -->
       <nav aria-label="Primary" class="hidden lg:flex items-center gap-6 text-[14px] text-ink-dark2">
         <a href="#problem" data-i18n="nav.problem" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">The gap</a>
-        <a href="#film" data-i18n="nav.film" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Launch film</a>
+        <a href="#film" data-i18n="nav.film" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Preview</a>
         <a href="#studio" data-i18n="nav.studio" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Interactive studio</a>
         <a href="#capabilities" data-i18n="nav.capabilities" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Capabilities</a>
         <a href="#plans" data-i18n="nav.plans" class="hover:text-ink-dark1 transition-colors duration-150 py-1 whitespace-nowrap">Plans</a>
@@ -121,7 +121,7 @@
     <div id="mobile-menu" class="hidden lg:hidden bg-obsidian-deep border-b hairline-dark px-4 py-4">
       <nav aria-label="Mobile" class="flex flex-col gap-1">
         <a href="#problem" data-mobile-link data-i18n="nav.problem" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">The gap</a>
-        <a href="#film" data-mobile-link data-i18n="nav.film" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Launch film</a>
+        <a href="#film" data-mobile-link data-i18n="nav.film" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Preview</a>
         <a href="#studio" data-mobile-link data-i18n="nav.studio" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Interactive studio</a>
         <a href="#capabilities" data-mobile-link data-i18n="nav.capabilities" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Capabilities</a>
         <a href="#plans" data-mobile-link data-i18n="nav.plans" class="h-11 px-3 rounded-lg flex items-center text-[15px] text-ink-dark2 hover:text-ink-dark1 hover:bg-obsidian-card">Plans</a>
@@ -184,7 +184,7 @@
               class="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-obsidian-raised border hairline-dark text-ink-dark1 text-[15px] font-medium hover:bg-obsidian-card btn-foliq"
             >
               <i data-lucide="play" class="w-4 h-4 text-chartreuse" stroke-width="1.5"></i>
-              <span data-i18n="hero.secondaryCta">Watch 32s film</span>
+              <span data-i18n="hero.secondaryCta">Watch preview</span>
             </a>
           </div>
         </div>
@@ -273,7 +273,7 @@
       </div>
     </section>
 
-    <!-- 2.5 LAUNCH FILM SHOWCASE (Deep Obsidian Screening Room — 32.5s Promo) -->
+    <!-- 2.5 PRODUCT PREVIEW VIDEO (Deep Obsidian Screening Room) -->
     <section id="film" class="bg-obsidian-deep text-ink-dark1 py-16 sm:py-24 lg:py-28 border-b hairline-dark">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -282,15 +282,13 @@
             <h2
               data-i18n="film.title"
               class="font-display font-normal text-[32px] sm:text-[42px] leading-[1.12] tracking-[-0.02em] text-ink-dark1"
-            >See FOLIQ in 32 seconds</h2>
+            >See FOLIQ in motion</h2>
             <p
               data-i18n="film.sub"
               class="mt-4 text-[15px] sm:text-[16px] leading-[1.6] text-ink-dark2"
-            >Watch the launch overview from face-shape scan to virtual try-on and hair-health tracking, or jump straight to a chapter below.</p>
+            >A quick look from face-shape scan and virtual try-on to hair-health tracking and daily routines.</p>
           </div>
-          <div class="flex items-center gap-3 text-[13px] text-ink-dark3 font-mono-num shrink-0">
-            <span id="film-time-readout" class="text-ink-dark2">0:00 / 0:32</span>
-            <span>·</span>
+          <div class="text-[13px] text-ink-dark3 font-mono-num shrink-0">
             <span data-i18n="film.meta">1080p · Sound on</span>
           </div>
         </div>
@@ -311,49 +309,15 @@
           <button
             type="button"
             id="film-play-overlay"
-            aria-label="Play FOLIQ launch film"
+            aria-label="Play FOLIQ preview video"
             class="absolute inset-0 flex items-center justify-center pb-8 sm:pb-0 bg-obsidian-deep/45 hover:bg-obsidian-deep/30 transition-colors duration-200 group"
           >
             <span class="inline-flex items-center gap-3 h-12 sm:h-14 px-5 sm:px-6 rounded-xl bg-obsidian-bg border border-chartreuse text-ink-dark1 text-[14px] sm:text-[15px] font-medium shadow-2xl btn-foliq group-hover:bg-obsidian-card">
               <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-chartreuse text-obsidian-bg inline-flex items-center justify-center shrink-0">
                 <i data-lucide="play" class="w-4 h-4 fill-current" stroke-width="1.5"></i>
               </span>
-              <span data-i18n="film.playBtn">Play launch film</span>
-              <span class="font-mono-num text-[12px] sm:text-[13px] text-ink-dark3">0:32</span>
+              <span data-i18n="film.playBtn">Play video</span>
             </span>
-          </button>
-        </div>
-
-        <!-- Interactive Chapter Jump Strip (Horizontally Scrollable on Phone, 6-Col Grid on Desktop) -->
-        <div
-          id="film-chapters"
-          role="group"
-          aria-label="Film chapters"
-          class="mt-4 flex lg:grid lg:grid-cols-6 gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0"
-        >
-          <button type="button" data-film-seek="0" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch1" class="text-[13px] font-medium truncate">Open &amp; Hero</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:00</span>
-          </button>
-          <button type="button" data-film-seek="4" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch2" class="text-[13px] font-medium truncate">The 75% gap</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:04</span>
-          </button>
-          <button type="button" data-film-seek="7.9" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch3" class="text-[13px] font-medium truncate">Face scan</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:08</span>
-          </button>
-          <button type="button" data-film-seek="14.7" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch4" class="text-[13px] font-medium truncate">Virtual Try-On</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:15</span>
-          </button>
-          <button type="button" data-film-seek="20" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch5" class="text-[13px] font-medium truncate">Health trends</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:20</span>
-          </button>
-          <button type="button" data-film-seek="24.5" class="film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border text-left flex items-center justify-between gap-2 interactive-row">
-            <span data-i18n="film.ch6" class="text-[13px] font-medium truncate">Routine &amp; plans</span>
-            <span class="font-mono-num text-[12px] text-ink-dark3">0:25</span>
           </button>
         </div>
       </div>
