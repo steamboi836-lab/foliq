@@ -29,6 +29,7 @@
     en: {
       nav: {
         problem: 'The gap',
+        film: 'Launch film',
         studio: 'Interactive studio',
         capabilities: 'Capabilities',
         plans: 'Plans',
@@ -40,7 +41,19 @@
         subhead:
           'FOLIQ analyzes face shape and visible hair condition, recommends tailored styles, previews cuts virtually, and tracks non-medical indicators for dryness, frizz and breakage',
         primaryCta: 'Explore interactive studio',
-        secondaryCta: 'See proposed plans',
+        secondaryCta: 'Watch 32s film',
+      },
+      film: {
+        title: 'See FOLIQ in 32 seconds',
+        sub: 'Watch the launch overview from face-shape scan to virtual try-on and hair-health tracking, or jump straight to a chapter below.',
+        meta: '1080p · Sound on',
+        playBtn: 'Play launch film',
+        ch1: 'Open & Hero',
+        ch2: 'The 75% gap',
+        ch3: 'Face scan',
+        ch4: 'Virtual Try-On',
+        ch5: 'Health trends',
+        ch6: 'Routine & plans',
       },
       problem: {
         title: 'Personalized hair care is still out of reach',
@@ -227,6 +240,7 @@
     th: {
       nav: {
         problem: 'ปัญหาที่พบ',
+        film: 'วิดีโอเปิดตัว',
         studio: 'ทดลองใช้งาน',
         capabilities: 'ความสามารถ',
         plans: 'แพ็กเกจ',
@@ -238,7 +252,19 @@
         subhead:
           'FOLIQ วิเคราะห์โครงสร้างรูปหน้าและสภาพเส้นผมที่มองเห็นได้ แนะนำทรงผมที่เข้ากัน ให้ลองทรงเสมือนจริง และติดตามตัวชี้วัดความแห้ง ชี้ฟู และการขาดหลุดร่วงแบบไม่ใช้การวินิจฉัยทางการแพทย์',
         primaryCta: 'ทดลองใช้สตูดิโอแบบโต้ตอบ',
-        secondaryCta: 'ดูแพ็กเกจที่เสนอ',
+        secondaryCta: 'ดูวิดีโอ 32 วินาที',
+      },
+      film: {
+        title: 'รู้จัก FOLIQ ใน 32 วินาที',
+        sub: 'ชมภาพรวมตั้งแต่การสแกนโครงหน้า ลองทรงผมเสมือนจริง ไปจนถึงการติดตามสุขภาพผมและรูทีนประจำวัน หรือกดข้ามไปยังช่วงที่สนใจได้ทันที',
+        meta: '1080p · เปิดเสียงได้',
+        playBtn: 'เล่นวิดีโอเปิดตัว',
+        ch1: 'เปิดตัว & Hero',
+        ch2: 'ช่องว่าง 75%',
+        ch3: 'สแกนรูปหน้า',
+        ch4: 'ลองทรง Try-On',
+        ch5: 'กราฟสภาพผม',
+        ch6: 'รูทีน & แพ็กเกจ',
       },
       problem: {
         title: 'การดูแลเส้นผมเฉพาะบุคคลยังคงเข้าถึงได้ยาก',
@@ -1511,9 +1537,96 @@
       });
     });
 
+    initFilmPlayer();
     initTryOnDrag();
     initNavigationAndModal();
     renderAll();
+  }
+
+  /* -------------------- LAUNCH FILM CHAPTER PLAYER -------------------- */
+  function initFilmPlayer() {
+    const video = document.getElementById('foliq-film-video');
+    const overlay = document.getElementById('film-play-overlay');
+    const readout = document.getElementById('film-time-readout');
+    const chapters = Array.from(document.querySelectorAll('.film-chapter'));
+    if (!video) return;
+
+    const fmt = (sec) => {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${m}:${r < 10 ? '0' : ''}${r}`;
+    };
+
+    const setActiveChapter = (timeSec) => {
+      let activeIdx = 0;
+      chapters.forEach((btn, idx) => {
+        const start = Number(btn.getAttribute('data-film-seek') || 0);
+        if (timeSec >= start - 0.15) activeIdx = idx;
+      });
+      chapters.forEach((btn, idx) => {
+        const active = idx === activeIdx;
+        btn.className = active
+          ? 'film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border border-chartreuse bg-obsidian-raised text-chartreuse text-left flex items-center justify-between gap-2 interactive-row'
+          : 'film-chapter shrink-0 min-w-[144px] lg:min-w-0 h-12 px-3.5 rounded-xl border hairline-dark bg-obsidian-card text-ink-dark2 hover:text-ink-dark1 text-left flex items-center justify-between gap-2 interactive-row';
+      });
+    };
+
+    const syncUI = () => {
+      if (overlay) {
+        overlay.classList.toggle('hidden', !video.paused && !video.ended);
+      }
+      if (readout) {
+        const total = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 32;
+        readout.textContent = `${fmt(video.currentTime)} / ${fmt(total)}`;
+      }
+      setActiveChapter(video.currentTime);
+    };
+
+    overlay?.addEventListener('click', () => {
+      video.play().catch(() => {});
+    });
+
+    let pendingSeek = null;
+
+    const seekAndPlay = (t) => {
+      if (video.readyState >= 1) {
+        try {
+          video.currentTime = t;
+        } catch (_) {}
+        video.play().catch(() => {});
+        setActiveChapter(t);
+        syncUI();
+      } else {
+        pendingSeek = t;
+        video.load();
+        video.play().catch(() => {});
+      }
+    };
+
+    chapters.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = Number(btn.getAttribute('data-film-seek') || 0);
+        seekAndPlay(t);
+      });
+    });
+
+    video.addEventListener('play', syncUI);
+    video.addEventListener('pause', syncUI);
+    video.addEventListener('ended', syncUI);
+    video.addEventListener('timeupdate', syncUI);
+    video.addEventListener('loadedmetadata', () => {
+      if (pendingSeek !== null) {
+        const t = pendingSeek;
+        pendingSeek = null;
+        try {
+          video.currentTime = t;
+        } catch (_) {}
+      }
+      syncUI();
+    });
+
+    setActiveChapter(0);
   }
 
   document.addEventListener('DOMContentLoaded', init);
